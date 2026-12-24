@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e8f0f8);--mute:light-dark(#4a5b70,#a9b8c9);--sky:#4fb3e8;--skyd:light-dark(#1f6f9e,#7cc8f0);--band:light-dark(#4fb3e8,#123a5a);--bandink:light-dark(#0b1a2c,#ffffff);--or:#ff7a1a;--orink:light-dark(#b34d00,#ffa35c);--line:light-dark(#d7e3ee,#22374f);--card:light-dark(#f4f9fd,#10213a);--ok:light-dark(#1e7a46,#5fd193);--part:light-dark(#b35c00,#ffaa55);--no:light-dark(#b3261e,#ff7b73);--cont:light-dark(#6b3fb8,#b99cff)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e8f0f8);--mute:light-dark(#4a5b70,#a9b8c9);--sky:#4fb3e8;--skyd:light-dark(#1f6f9e,#7cc8f0);--band:light-dark(#4fb3e8,#123a5a);--bandink:light-dark(#0b1a2c,#ffffff);--or:#ff7a1a;--orink:light-dark(#b34d00,#ffa35c);--line:light-dark(#d7e3ee,#22374f);--card:light-dark(#f4f9fd,#10213a);--ok:light-dark(#1e7a46,#5fd193);--part:light-dark(#b35c00,#ffaa55);--no:light-dark(#b3261e,#ff7b73);--cont:light-dark(#6b3fb8,#b99cff);--b1:light-dark(#c2410c,#ff8a4c);--b2:light-dark(#a16207,#f5b83d);--b3:light-dark(#7d7200,#ddd24a);--b4:light-dark(#5c7a00,#b4da5c);--b5:light-dark(#3f7d20,#8fdb70)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
@@ -50,7 +50,7 @@ nav.top a:hover{color:var(--skyd)}
 .waf h2{font-size:18px;color:var(--ink);margin-bottom:12px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(30px,1fr));gap:5px}
 .grid button{aspect-ratio:1;border:0;border-radius:6px;font:600 11px Inter;color:#fff;cursor:pointer;padding:0;min-height:30px}
-.grid button.Υλοποιήθηκε{background:var(--ok)}.grid button.Μερικώς{background:var(--part)}.grid button.Διαρκής{background:var(--cont)}.grid button.Δεν{background:var(--no)}
+.grid button.Υλοποιήθηκε{background:var(--ok)}.grid button.b1{background:var(--b1)}.grid button.b2{background:var(--b2)}.grid button.b3{background:var(--b3)}.grid button.b4{background:var(--b4)}.grid button.b5{background:var(--b5)}.grid button.Διαρκής{background:var(--cont)}.grid button.Δεν{background:var(--no)}
 :root .grid button{color:light-dark(#fff,#0b1726)}
 .leg{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:14px;color:var(--ink)}
 .leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
@@ -64,7 +64,7 @@ nav.top a:hover{color:var(--skyd)}
 <div class="big">
 <div class="pc"><strong id="kpc">≈94%</strong>συνολική υλοποίηση</div>
 <div><strong id="ky">75</strong>υλοποιήθηκαν</div>
-<div><strong id="km">6</strong>μερικώς</div>
+<div id="km" hidden></div>
 <div><strong id="kc">1</strong>διαρκής</div>
 <div><strong id="kz">1</strong>δεν υλοποιήθηκε</div>
 </div>
@@ -72,7 +72,7 @@ nav.top a:hover{color:var(--skyd)}
 <figure class="waf" style="margin:0">
 <h2>Οι 83 δεσμεύσεις με μια ματιά</h2>
 <div class="grid" id="waf" aria-label="Ψηφιδωτό των 83 δεσμεύσεων· επιλέξτε μία για λεπτομέρειες"></div>
-<figcaption class="leg"><span><i style="background:var(--ok)"></i>Υλοποιήθηκε</span><span><i style="background:var(--part)"></i>Μερικώς</span><span><i style="background:var(--cont)"></i>Διαρκής (χωρίς ημερομηνία λήξης)</span><span><i style="background:var(--no)"></i>Δεν υλοποιήθηκε</span></figcaption>
+<figcaption class="leg"><span><i style="background:var(--ok)"></i>Υλοποιήθηκε</span><span><i style="background:var(--b1)"></i>&lt;60%</span><span><i style="background:var(--b2)"></i>60-70%</span><span><i style="background:var(--b3)"></i>70-80%</span><span><i style="background:var(--b4)"></i>80-90%</span><span><i style="background:var(--b5)"></i>&gt;90%</span><span><i style="background:var(--cont)"></i>Διαρκής (χωρίς ημερομηνία λήξης)</span><span><i style="background:var(--no)"></i>Δεν υλοποιήθηκε</span></figcaption>
 </figure>
 </div></header>
 
@@ -111,7 +111,7 @@ summary::-webkit-details-marker{display:none}
 summary .no{font-family:Manrope,Inter,sans-serif;font-size:20px;color:var(--mute)}
 summary .tt{font-weight:600}
 .pill{font-size:13px;font-weight:600;padding:5px 10px;border-radius:999px;white-space:nowrap}
-.pill.Υλοποιήθηκε{color:var(--ok);background:light-dark(#e2f4ea,#123326)}.pill.Μερικώς{color:var(--part);background:light-dark(#fdeedd,#3a2610)}.pill.Διαρκής{color:var(--cont);background:light-dark(#efe8fb,#271b3f)}.pill.Δεν{color:var(--no);background:light-dark(#fbe3e1,#3a1513)}
+.pill.Υλοποιήθηκε{color:var(--ok);background:light-dark(#e2f4ea,#123326)}.pill.b1{color:var(--b1);background:light-dark(#fdeae0,#3d1f10)}.pill.b2{color:var(--b2);background:light-dark(#fbf0d9,#38290c)}.pill.b3{color:var(--b3);background:light-dark(#f5f2d3,#312e0e)}.pill.b4{color:var(--b4);background:light-dark(#eef4d6,#28310f)}.pill.b5{color:var(--b5);background:light-dark(#e6f4dd,#1c3213)}.pill.Διαρκής{color:var(--cont);background:light-dark(#efe8fb,#271b3f)}.pill.Δεν{color:var(--no);background:light-dark(#fbe3e1,#3a1513)}
 .body{padding:0 16px 18px 74px;max-width:900px}
 .body h4{font-family:Manrope,Inter,sans-serif;font-size:16px;margin:16px 0 4px}
 .body p{margin:0}
@@ -128,7 +128,7 @@ blockquote{margin:12px 0 0;padding:12px 14px;background:var(--card);border-left:
 <div><label for="fo">Ταξινόμηση</label><select id="fo"><option value="p">Ανά πυλώνα</option><option value="n">Ανά αριθμό</option><option value="pc">Λιγότερο ολοκληρωμένες πρώτα</option></select></div>
 </div>
 <div class="chips" role="group" aria-label="Φίλτρο κατάστασης" id="chips">
-<button aria-pressed="true" data-s="">Όλες</button><button aria-pressed="false" data-s="Υλοποιήθηκε">Υλοποιήθηκαν</button><button aria-pressed="false" data-s="Μερικώς">Μερικώς</button><button aria-pressed="false" data-s="Διαρκής">Διαρκείς</button><button aria-pressed="false" data-s="Δεν υλοποιήθηκε">Δεν υλοποιήθηκαν</button>
+<button aria-pressed="true" data-s="">Όλες</button><button aria-pressed="false" data-s="Υλοποιήθηκε">Υλοποιήθηκαν</button><button aria-pressed="false" data-s="Διαρκής">Διαρκείς</button><button aria-pressed="false" data-s="Δεν υλοποιήθηκε">Δεν υλοποιήθηκαν</button>
 </div>
 <p id="count" aria-live="polite"></p>
 <div id="list"></div>
@@ -144,7 +144,7 @@ footer p{margin:0}
 <h2>Πώς έγινε ο απολογισμός</h2>
 <div class="cols">
 <div><p>Οι 83 δεσμεύσεις προέρχονται αυτούσιες από το Πρόγραμμα Ανάπτυξης 2019 «Κτίζουμε μαζί το Πανεπιστήμιο που θέλουμε», που παρουσιάστηκε τον Νοέμβριο 2019.</p><p>Για κάθε δέσμευση καταγράφηκαν οι σχετικές αποφάσεις της Συγκλήτου, του Συμβουλίου και του Πρυτανικού Συμβουλίου, οι Εκθέσεις Πεπραγμένων, οι Απολογισμοί Υλοποίησης και οι εκθέσεις των αρμόδιων υπηρεσιών και κέντρων.</p></div>
-<div><p>Η κατάσταση κάθε δέσμευσης έχει τέσσερα επίπεδα: υλοποιήθηκε, υλοποιήθηκε μερικώς, διαρκής, δεν υλοποιήθηκε. Για όσες δεν ολοκληρώθηκαν δίνεται και εκτίμηση ποσοστού ολοκλήρωσης.</p><p>«Διαρκής» σημαίνει ότι η δέσμευση, από τη φύση της, δεν έχει ημερομηνία ολοκλήρωσης: είναι συνεχής αποστολή του Πανεπιστημίου για όλη τη διάρκεια της λειτουργίας του ή για μεγάλο διάστημα. Το ποσοστό δείχνει πόσο έχει αναπτυχθεί μέχρι σήμερα, όχι πόσο απέχει από το τέλος.</p><p>Ο συνολικός βαθμός υλοποίησης είναι ο μέσος όρος όλων των δεσμεύσεων, με 100% για όσες υλοποιήθηκαν. Τα στοιχεία είναι ενημερωμένα έως τον Δεκέμβριο 2026.</p></div>
+<div><p>Η κατάσταση κάθε δέσμευσης είναι: υλοποιήθηκε, σε εξέλιξη με εύρος ποσοστού (&lt;60%, 60-70%, 70-80%, 80-90%, &gt;90%), διαρκής ή δεν υλοποιήθηκε. Για όσες δεν ολοκληρώθηκαν δίνεται και εκτίμηση ποσοστού ολοκλήρωσης.</p><p>«Διαρκής» σημαίνει ότι η δέσμευση, από τη φύση της, δεν έχει ημερομηνία ολοκλήρωσης: είναι συνεχής αποστολή του Πανεπιστημίου για όλη τη διάρκεια της λειτουργίας του ή για μεγάλο διάστημα. Το ποσοστό δείχνει πόσο έχει αναπτυχθεί μέχρι σήμερα, όχι πόσο απέχει από το τέλος.</p><p>Ο συνολικός βαθμός υλοποίησης είναι ο μέσος όρος όλων των δεσμεύσεων, με 100% για όσες υλοποιήθηκαν. Τα στοιχεία είναι ενημερωμένα έως τον Δεκέμβριο 2026.</p></div>
 </div>
 </div></section>
 <footer class="band"><div class="wrap"><p>Τεχνολογικό Πανεπιστήμιο Κύπρου · Γραφείο Πρύτανη · Απολογισμός Προγράμματος 2019, Δεκέμβριος 2026</p></div></footer>
@@ -153,13 +153,20 @@ footer p{margin:0}
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const cls=s=>s==='Δεν υλοποιήθηκε'?'Δεν':s;
+const cls=s=>s.startsWith('Δεν')?'Δεν':s;
+// Οι δράσεις σε εξέλιξη δείχνουν εύρος ποσοστού αντί για «Μερικώς». Το data.json κρατά s="Μερικώς" και το ακριβές pc.
+const BANDS=[['b1','<60%'],['b2','60-70%'],['b3','70-80%'],['b4','80-90%'],['b5','>90%']];
+const bi=pc=>pc<60?0:pc<70?1:pc<80?2:pc<=90?3:4;
+const lab=i=>i.s==='Μερικώς'?BANDS[bi(+i.pc)][1]:i.s;
+const bc=i=>i.s==='Μερικώς'?BANDS[bi(+i.pc)][0]:cls(i.s);
+const said=i=>i.s==='Μερικώς'?'υλοποίηση '+lab(i):i.s;
+const used=a=>BANDS.map(([c,l])=>[c,l,a.filter(i=>lab(i)===l).length]).filter(b=>b[2]);
 let D=null,st={q:'',p:'',s:'',o:'p'};
 const avg=a=>Math.round(a.reduce((x,i)=>x+i.pc,0)/a.length);
 function xb(x){return x.map(([k,v])=>k==='l'?`<ul>${v.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:k==='h'?`<h4>${esc(v)}</h4>`:k==='h2'?`<h4 class="xh">${esc(v)}</h4>`:k==='s'?`<p class="src">${esc(v)}</p>`:`<p>${esc(v)}</p>`).join('')}
 function card(i){
- const pcb=i.s==='Υλοποιήθηκε'?'':`<div class="mini" aria-hidden="true"><span style="width:${i.pc}%${i.s==='Διαρκής'?';background:var(--cont)':''}"></span></div>`;
- return `<details id="d${i.n}"><summary><span class="no">${i.n}</span><span class="tt">${esc(i.t)}${pcb}</span><span class="pill ${cls(i.s)}">${esc(i.s)}${i.s==='Υλοποιήθηκε'?'':' · ≈'+i.pc+'%'}</span></summary><div class="body">
+ const pcb=i.s==='Υλοποιήθηκε'?'':`<div class="mini" aria-hidden="true"><span style="width:${i.pc}%${i.s==='Διαρκής'?';background:var(--cont)':i.s==='Μερικώς'?`;background:var(--${bc(i)})`:''}"></span></div>`;
+ return `<details id="d${i.n}"><summary><span class="no">${i.n}</span><span class="tt">${esc(i.t)}${pcb}</span><span class="pill ${bc(i)}">${esc(lab(i))}${i.s==='Υλοποιήθηκε'||i.s==='Μερικώς'?'':' · ≈'+i.pc+'%'}</span></summary><div class="body">
  ${i.ft&&i.ft!==i.t?`<blockquote><strong>Πρόγραμμα 2019:</strong> «${esc(i.ft)}»</blockquote>`:''}
  ${!i.x&&i.c?`<h4>Γιατί είχε σημασία</h4><p>${esc(i.c)}</p>`:''}
  ${!i.x&&i.d?`<h4>Τι έγινε από το 2020</h4><p>${esc(i.d)}</p>`:''}
@@ -169,7 +176,7 @@ function card(i){
 }
 function render(){
  const q=st.q.trim().toLowerCase();
- let a=D.items.filter(i=>(!st.p||String(i.p)===st.p)&&(!st.s||i.s===st.s)&&(!q||(i.t+' '+i.ft+' '+i.d+' '+i.w+' '+JSON.stringify(i.x||'')).toLowerCase().includes(q)));
+ let a=D.items.filter(i=>(!st.p||String(i.p)===st.p)&&(!st.s||lab(i)===st.s)&&(!q||(i.t+' '+i.ft+' '+i.d+' '+i.w+' '+JSON.stringify(i.x||'')).toLowerCase().includes(q)));
  if(st.o==='n')a=[...a].sort((x,y)=>x.n-y.n);
  if(st.o==='pc')a=[...a].sort((x,y)=>x.pc-y.pc||x.n-y.n);
  $('#count').textContent=a.length===83?'Εμφανίζονται και οι 83 δεσμεύσεις.':`Εμφανίζονται ${a.length} από τις 83 δεσμεύσεις.`;
@@ -180,11 +187,13 @@ function render(){
 function open(n){st={q:'',p:'',s:'',o:st.o};$('#q').value='';$('#fp').value='';setChip('');render();const d=$('#d'+n);if(d){d.open=true;d.scrollIntoView({block:'start'});d.querySelector('summary').focus()}}
 function setChip(s){document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.s===s)))}
 function init(){
- {const A=D.items,av=Math.round(A.reduce((x,i)=>x+(+i.pc),0)/A.length);$('#kpc').textContent='≈'+av+'%';[['#ky','Υλοποιήθηκε'],['#km','Μερικώς'],['#kc','Διαρκής'],['#kz','Δεν υλοποιήθηκε']].forEach(([k,s])=>{const e=$(k);if(e)e.textContent=A.filter(i=>i.s===s).length})}
- $('#waf').innerHTML=[...D.items].sort((a,b)=>a.n-b.n).map(i=>`<button class="${cls(i.s)}" data-n="${i.n}" title="${i.n}. ${esc(i.t)} (${esc(i.s)})" aria-label="Δέσμευση ${i.n}: ${esc(i.t)}, ${esc(i.s)}">${i.n}</button>`).join('');
+ {const A=D.items,av=Math.round(A.reduce((x,i)=>x+(+i.pc),0)/A.length);$('#kpc').textContent='≈'+av+'%';[['#ky','Υλοποιήθηκε'],['#kc','Διαρκής'],['#kz','Δεν υλοποιήθηκε']].forEach(([k,s])=>{const e=$(k);if(e)e.textContent=A.filter(i=>i.s===s).length})}
+ $('#km').outerHTML=used(D.items).map(b=>`<div><strong>${b[2]}</strong>${esc(b[1])}</div>`).join('');
+ document.querySelector('#chips [data-s="Υλοποιήθηκε"]').insertAdjacentHTML('afterend',used(D.items).map(b=>`<button aria-pressed="false" data-s="${esc(b[1])}">${esc(b[1])}</button>`).join(''));
+ $('#waf').innerHTML=[...D.items].sort((a,b)=>a.n-b.n).map(i=>`<button class="${bc(i)}" data-n="${i.n}" title="${i.n}. ${esc(i.t)} (${esc(said(i))})" aria-label="Δέσμευση ${i.n}: ${esc(i.t)}, ${esc(said(i))}">${i.n}</button>`).join('');
  $('#waf').addEventListener('click',e=>{const b=e.target.closest('button');if(b)open(+b.dataset.n)});
  $('#pl').innerHTML=D.pillars.map((p,k)=>{const a=D.items.filter(i=>i.p===k),c=s=>a.filter(i=>i.s===s).length,w=s=>c(s)/a.length*100;
-  return `<button data-p="${k}" aria-label="Πυλώνας ${k+1}: ${esc(p.name)}, ${avg(a)}% υλοποίηση, ${a.length} δεσμεύσεις"><span class="n">Πυλώνας ${k+1} · ${a.length} δεσμεύσεις</span><h3>${esc(p.name)}</h3><span class="v">${avg(a)}%</span><div class="bar" aria-hidden="true"><span style="width:${w('Υλοποιήθηκε')}%;background:var(--ok)"></span><span style="width:${w('Μερικώς')}%;background:var(--part)"></span><span style="width:${w('Διαρκής')}%;background:var(--cont)"></span><span style="width:${w('Δεν υλοποιήθηκε')}%;background:var(--no)"></span></div><span class="n">${c('Υλοποιήθηκε')} υλοποιήθηκαν · ${c('Μερικώς')} μερικώς${c('Διαρκής')?` · ${c('Διαρκής')} ${c('Διαρκής')===1?'διαρκής':'διαρκείς'}`:''} · ${c('Δεν υλοποιήθηκε')} όχι</span></button>`}).join('');
+  return `<button data-p="${k}" aria-label="Πυλώνας ${k+1}: ${esc(p.name)}, ${avg(a)}% υλοποίηση, ${a.length} δεσμεύσεις"><span class="n">Πυλώνας ${k+1} · ${a.length} δεσμεύσεις</span><h3>${esc(p.name)}</h3><span class="v">${avg(a)}%</span><div class="bar" aria-hidden="true"><span style="width:${w('Υλοποιήθηκε')}%;background:var(--ok)"></span>${used(a).slice().reverse().map(b=>`<span style="width:${b[2]/a.length*100}%;background:var(--${b[0]})"></span>`).join('')}<span style="width:${w('Διαρκής')}%;background:var(--cont)"></span><span style="width:${w('Δεν υλοποιήθηκε')}%;background:var(--no)"></span></div><span class="n">${c('Υλοποιήθηκε')} υλοποιήθηκαν${used(a).map(b=>` · ${b[2]} στο ${esc(b[1]).replace('-','‑')}`).join('')}${c('Διαρκής')?` · ${c('Διαρκής')} ${c('Διαρκής')===1?'διαρκής':'διαρκείς'}`:''} · ${c('Δεν υλοποιήθηκε')} όχι</span></button>`}).join('');
  $('#pl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.p=b.dataset.p;$('#fp').value=st.p;render();$('#explore').scrollIntoView()});
  $('#fp').innerHTML+=D.pillars.map((p,k)=>`<option value="${k}">${k+1}. ${esc(p.name)}</option>`).join('');
  $('#q').addEventListener('input',e=>{st.q=e.target.value;render()});
