@@ -108,6 +108,9 @@ summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:44px m
 summary::-webkit-details-marker{display:none}
 summary .no{font-family:Manrope,Inter,sans-serif;font-size:20px;color:var(--mute)}
 summary .tt{font-weight:600}
+summary .cl{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}details[open]>summary .cl{display:block}
+@media print{summary .cl{display:block}}
+.part{display:block;font-weight:400;font-size:15px;color:var(--mute);margin-top:4px}
 .pill{font-size:13px;font-weight:600;padding:5px 10px;border-radius:999px;white-space:nowrap}
 .pill.Υλοποιήθηκε{color:var(--ok);background:light-dark(#e2f4ea,#123326)}.pill.pe{color:var(--pe);background:light-dark(#fbf0d9,#38290c)}.pill.on{color:var(--on);background:light-dark(#ece8fb,#241d45)}
 .body{padding:0 16px 18px 74px;max-width:900px}
@@ -165,7 +168,7 @@ const avg=a=>Math.round(a.reduce((x,i)=>x+i.pc,0)/a.length);
 function xb(x){return x.map(([k,v])=>k==='l'?`<ul>${v.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:k==='h'?`<h4>${esc(v)}</h4>`:k==='h2'?`<h4 class="xh">${esc(v)}</h4>`:k==='s'?`<p class="src">${esc(v)}</p>`:`<p>${esc(v)}</p>`).join('')}
 function card(i){
  const pcb=i.s==='Υλοποιήθηκε'?'':`<div class="mini" aria-hidden="true"><span style="width:${i.pc}%;background:var(--${bc(i)})"></span></div>`;
- return `<details id="d${i.n}"><summary><span class="no">${i.n}</span><span class="tt">${esc(i.t)}${pcb}</span><span class="pill ${bc(i)}">${esc(pct(i))}</span></summary><div class="body">
+ return `<details id="d${i.n}"><summary><span class="no">${i.n}</span><span class="tt"><span class="cl">${esc(i.t)}</span>${i.m?`<span class="part">Αφορά: ${esc(i.m)}</span>`:''}${pcb}</span><span class="pill ${bc(i)}">${esc(pct(i))}</span></summary><div class="body">
  ${i.ft&&i.ft!==i.t?`<blockquote><strong>Πρόγραμμα 2019:</strong> «${esc(i.ft)}»</blockquote>`:''}
  ${!i.x&&i.c?`<h4>Γιατί είχε σημασία</h4><p>${esc(i.c)}</p>`:''}
  ${!i.x&&i.d?`<h4>Τι έγινε από το 2020</h4><p>${esc(i.d)}</p>`:''}
@@ -175,7 +178,7 @@ function card(i){
 }
 function render(){
  const q=st.q.trim().toLowerCase();
- let a=D.items.filter(i=>(!st.p||String(i.p)===st.p)&&(!st.s||lab(i)===st.s)&&(!q||(i.t+' '+i.ft+' '+i.d+' '+i.w+' '+JSON.stringify(i.x||'')).toLowerCase().includes(q)));
+ let a=D.items.filter(i=>(!st.p||String(i.p)===st.p)&&(!st.s||lab(i)===st.s)&&(!q||(i.t+' '+(i.m||'')+' '+i.ft+' '+i.d+' '+i.w+' '+JSON.stringify(i.x||'')).toLowerCase().includes(q)));
  if(st.o==='n')a=[...a].sort((x,y)=>x.n-y.n);
  if(st.o==='s')a=[...a].sort((x,y)=>(fin(x)?2:bi(x))-(fin(y)?2:bi(y))||x.n-y.n);
  if(st.o==='pc')a=[...a].sort((x,y)=>x.pc-y.pc||x.n-y.n);
@@ -190,7 +193,7 @@ function init(){
  {const A=D.items,av=Math.round(A.reduce((x,i)=>x+(+i.pc),0)/A.length);$('#kpc').textContent='≈'+av+'%';[['#ky','Υλοποιήθηκε']].forEach(([k,s])=>{const e=$(k);if(e)e.textContent=A.filter(i=>i.s===s).length})}
  $('#km').outerHTML=used(D.items).map(b=>`<div><strong>${b[2]}</strong>${b[0]==='on'?'σε εξέλιξη':b[2]===1?'εκκρεμεί':'εκκρεμούν'}</div>`).join('');
  document.querySelector('#chips [data-s="Υλοποιήθηκε"]').insertAdjacentHTML('afterend',used(D.items).map(b=>`<button aria-pressed="false" data-s="${esc(b[1])}">${esc(b[1])}</button>`).join(''));
- $('#waf').innerHTML=[...D.items].sort((a,b)=>a.n-b.n).map(i=>`<button class="${bc(i)}" data-n="${i.n}" title="${i.n}. ${esc(i.t)} (${esc(said(i))})" aria-label="Δέσμευση ${i.n}: ${esc(i.t)}, ${esc(said(i))}">${i.n}</button>`).join('');
+ $('#waf').innerHTML=[...D.items].sort((a,b)=>a.n-b.n).map(i=>`<button class="${bc(i)}" data-n="${i.n}" title="${i.n}. ${esc(i.t)}${i.m?` Αφορά: ${esc(i.m)}`:''} (${esc(said(i))})" aria-label="Δέσμευση ${i.n}: ${esc(i.t)}${i.m?` Αφορά: ${esc(i.m)}`:''}, ${esc(said(i))}">${i.n}</button>`).join('');
  $('#waf').addEventListener('click',e=>{const b=e.target.closest('button');if(b)open(+b.dataset.n)});
  $('#pl').innerHTML=D.pillars.map((p,k)=>{const a=D.items.filter(i=>i.p===k),c=s=>a.filter(i=>i.s===s).length,w=s=>c(s)/a.length*100;
   return `<button data-p="${k}" aria-label="Πυλώνας ${k+1}: ${esc(p.name)}, ${avg(a)}% υλοποίηση, ${a.length} δεσμεύσεις"><span class="n">Πυλώνας ${k+1} · ${a.length} δεσμεύσεις</span><h3>${esc(p.name)}</h3><span class="v">${avg(a)}%</span><div class="bar" aria-hidden="true"><span style="width:${w('Υλοποιήθηκε')}%;background:var(--ok)"></span>${used(a).slice().reverse().map(b=>`<span style="width:${b[2]/a.length*100}%;background:var(--${b[0]})"></span>`).join('')}</div><span class="n">${c('Υλοποιήθηκε')} υλοποιήθηκαν${used(a).map(b=>` · ${b[2]} ${b[0]==='on'?'σε εξέλιξη':b[2]===1?'εκκρεμεί':'εκκρεμούν'}`).join('')}</span></button>`}).join('');
